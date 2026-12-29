@@ -1,0 +1,31 @@
+All zone:
+
+Mean lhf in cyclones (max speed contour): -412747.01
+Mean lhf in anticyclones (max speed contour): -407898.83
+Mean lhf outside eddies (max speed contour): -387446.6
+
+Mean lhf in cyclones (outermost contour): -405401.09
+Mean lhf in anticyclones (outermost contour): -389692.69
+Mean lhf outside eddies (outermost contour): -389572.36
+
+
+North zone:
+
+Mean lhf in cyclones (max speed contour): -302570.04
+Mean lhf in anticyclones (max speed contour): -312752.62
+Mean lhf outside eddies (max speed contour): -395743.46
+
+Mean lhf in cyclones (outermost contour): -298973.5
+Mean lhf in anticyclones (outermost contour): -303231.54
+Mean lhf outside eddies (outermost contour): -399403.0
+
+
+South zone:
+
+Mean lhf in cyclones (max speed contour): -281229.71
+Mean lhf in anticyclones (max speed contour): -315583.07
+Mean lhf outside eddies (max speed contour): -395978.33
+
+Mean lhf in cyclones (outermost contour): -279475.63
+Mean lhf in anticyclones (outermost contour): -302811.02
+Mean lhf outside eddies (outermost contour): -399124.84

@@ -5753,3 +5753,158 @@ events:
       CMAKE_SYSTEM_APPBUNDLE_PATH:
         - "/Applications"
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1466 (_MPI_try_staged_settings)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:62 (find_package)"
+    description: "The MPI test test_mpi for Fortran in mode F77_HEADER"
+    directories:
+      source: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-RUBDlI"
+      binary: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-RUBDlI"
+    cmakeVariables:
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib"
+      CMAKE_Fortran_FLAGS: "-march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include"
+      CMAKE_Fortran_FLAGS_DEBUG: "-g"
+      CMAKE_MODULE_PATH: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/Detection_eddies;/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/_deps/lg_cmake_utils-src"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    buildResult:
+      variable: "MPI_RESULT_Fortran_test_mpi_F77_HEADER"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-RUBDlI'
+        
+        Run Build Command(s): /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_de533/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_de533.dir/build.make CMakeFiles/cmTC_de533.dir/build
+        Building Fortran object CMakeFiles/cmTC_de533.dir/test_mpi.f90.o
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran  -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -c /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-RUBDlI/test_mpi.f90 -o CMakeFiles/cmTC_de533.dir/test_mpi.f90.o
+        Linking Fortran executable cmTC_de533
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E cmake_link_script CMakeFiles/cmTC_de533.dir/link.txt --verbose=1
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran -Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib  -Wl,-flat_namespace -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk CMakeFiles/cmTC_de533.dir/test_mpi.f90.o -o cmTC_de533  /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempif08.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempi_ignore_tkr.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_mpifh.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi.dylib
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1467 (_MPI_try_staged_settings)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:62 (find_package)"
+    description: "The MPI test test_mpi for Fortran in mode F90_MODULE"
+    directories:
+      source: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-D7KdgM"
+      binary: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-D7KdgM"
+    cmakeVariables:
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib"
+      CMAKE_Fortran_FLAGS: "-march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include"
+      CMAKE_Fortran_FLAGS_DEBUG: "-g"
+      CMAKE_MODULE_PATH: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/Detection_eddies;/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/_deps/lg_cmake_utils-src"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    buildResult:
+      variable: "MPI_RESULT_Fortran_test_mpi_F90_MODULE"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-D7KdgM'
+        
+        Run Build Command(s): /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_b3098/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_b3098.dir/build.make CMakeFiles/cmTC_b3098.dir/build
+        Building Fortran object CMakeFiles/cmTC_b3098.dir/test_mpi.f90.o
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran  -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -c /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-D7KdgM/test_mpi.f90 -o CMakeFiles/cmTC_b3098.dir/test_mpi.f90.o
+        Linking Fortran executable cmTC_b3098
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b3098.dir/link.txt --verbose=1
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran -Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib  -Wl,-flat_namespace -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk CMakeFiles/cmTC_b3098.dir/test_mpi.f90.o -o cmTC_b3098  /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempif08.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempi_ignore_tkr.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_mpifh.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi.dylib
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1468 (_MPI_try_staged_settings)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1814 (_MPI_check_lang_works)"
+      - "CMakeLists.txt:62 (find_package)"
+    description: "The MPI test test_mpi for Fortran in mode F08_MODULE"
+    directories:
+      source: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-q992T3"
+      binary: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-q992T3"
+    cmakeVariables:
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib"
+      CMAKE_Fortran_FLAGS: "-march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include"
+      CMAKE_Fortran_FLAGS_DEBUG: "-g"
+      CMAKE_MODULE_PATH: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/Detection_eddies;/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/_deps/lg_cmake_utils-src"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    buildResult:
+      variable: "MPI_RESULT_Fortran_test_mpi_F08_MODULE"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-q992T3'
+        
+        Run Build Command(s): /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_1dace/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_1dace.dir/build.make CMakeFiles/cmTC_1dace.dir/build
+        Building Fortran object CMakeFiles/cmTC_1dace.dir/test_mpi.f90.o
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran  -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -c /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-q992T3/test_mpi.f90 -o CMakeFiles/cmTC_1dace.dir/test_mpi.f90.o
+        Linking Fortran executable cmTC_1dace
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1dace.dir/link.txt --verbose=1
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran -Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib  -Wl,-flat_namespace -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk CMakeFiles/cmTC_1dace.dir/test_mpi.f90.o -o cmTC_1dace  /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempif08.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempi_ignore_tkr.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_mpifh.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi.dylib
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1447 (try_compile)"
+      - "/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/share/cmake-4.4/Modules/FindMPI.cmake:1876 (_MPI_try_staged_settings)"
+      - "CMakeLists.txt:62 (find_package)"
+    description: "The MPI test mpiver for Fortran in mode F08_MODULE"
+    directories:
+      source: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-9l6m8v"
+      binary: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-9l6m8v"
+    cmakeVariables:
+      CMAKE_EXE_LINKER_FLAGS: "-Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib"
+      CMAKE_Fortran_FLAGS: "-march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include"
+      CMAKE_Fortran_FLAGS_DEBUG: "-g"
+      CMAKE_MODULE_PATH: "/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/Detection_eddies;/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/_deps/lg_cmake_utils-src"
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
+    buildResult:
+      variable: "MPI_RESULT_Fortran_mpiver_F08_MODULE"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-9l6m8v'
+        
+        Run Build Command(s): /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile cmTC_e6d4f/fast
+        /Library/Developer/CommandLineTools/usr/bin/make  -f CMakeFiles/cmTC_e6d4f.dir/build.make CMakeFiles/cmTC_e6d4f.dir/build
+        Building Fortran object CMakeFiles/cmTC_e6d4f.dir/mpiver.f90.o
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran  -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -c /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/CMakeFiles/CMakeScratch/TryCompile-9l6m8v/mpiver.f90 -o CMakeFiles/cmTC_e6d4f.dir/mpiver.f90.o
+        Linking Fortran executable cmTC_e6d4f
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e6d4f.dir/link.txt --verbose=1
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        ld: warning: duplicate -rpath '/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib' ignored
+        /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/bin/arm64-apple-darwin20.0.0-gfortran -Wl,-headerpad_max_install_names -Wl,-dead_strip_dylibs -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -L/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib  -Wl,-flat_namespace -Wl,-rpath,/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib -march=armv8.3-a -ftree-vectorize -fPIC -fno-stack-protector -O2 -pipe -isystem /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include -I/Users/emmagurcan/miniforge3/envs/toeddies_pkgs/include  -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk CMakeFiles/cmTC_e6d4f.dir/mpiver.f90.o -o cmTC_e6d4f  /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempif08.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_usempi_ignore_tkr.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi_mpifh.dylib /Users/emmagurcan/miniforge3/envs/toeddies_pkgs/lib/libmpi.dylib
+        
+      exitCode: 0
+...

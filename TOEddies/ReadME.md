@@ -1,5 +1,4 @@
 RUNNING TOEddies for AVISO
-
 0. mamba activate toeddies_pkgs
 1. Build the project
 in TOEddies
@@ -9,20 +8,22 @@ cmake --build build
 2. Run on AVISO files
 For AVISO daily files, create inst_eddies_nml.txt
 for 1/8 deg
-&config_nml min_amp = 0.001, max_radius = 40, 40, min_radius = 25./
-&input_ssh_nml nc_time = 1, ssh_varname = "adt", u_varname = "ugos", v_varname = "vgos"/
-&read_grid_inst_eddies_nml periodic = f, uniform_lon_lat = t stag_u = 0, 0, stag_v = 0, 0/
+cat > inst_eddies_nml.txt <<'EOF'
+&config_nml min_amp = 0.001, max_radius = 40, 40, min_radius = 25. /
+&input_ssh_nml nc_time = 1, ssh_varname = "adt", u_varname = "ugos", v_varname = "vgos" /
+&read_grid_inst_eddies_nml periodic = f, uniform_lon_lat = t, stag_u = 0, 0, stag_v = 0, 0 /
+EOF
 
 then run 
 
-build/Inst_eddies/Create_slice/inst_eddies_Aviso.py /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/data/SSH/april_nov/2026-%m-%d_cmems_data.nc 2026-04-01 2026-11-09 < inst_eddies_nml.txt
+/Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/Inst_eddies/Create_slice/inst_eddies_Aviso.py /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/data/SSH/feb_nov/2026-%m-%d_cmems_data.nc 2026-02-01 2026-11-09 < inst_eddies_nml.txt
 
 3. Detection of overlapping contours
 a. 
-Run build/Overlap/eddy_graph.sh 1 . in TOEddies
+Run /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/build/Overlap/eddy_graph.sh 1 . in TOEddies
 for AVISO 1/8:
 &CONFIG_GRAPH_NML
- MAX_DELTA=5          ,
+ MAX_DELTA=10          ,
  DIST_LIM=24         ,
  CYCLONE=T,
  MIN_INTERS_SPEED=  0.00000000    ,
@@ -30,8 +31,8 @@ for AVISO 1/8:
  /
  For AC: Cyclone=F
  &CONFIG_GRAPH_NML
- MAX_DELTA=5          ,
- DIST_LIM=12         ,
+ MAX_DELTA=10          ,
+ DIST_LIM=24         ,
  CYCLONE=T,
  MIN_INTERS_SPEED=  0.00000000    ,
  MIN_INTERS_OUT= 0.500000000    ,
@@ -74,7 +75,8 @@ to plot:
 /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/TOEddies/Detection_eddies/Trajectories/Analysis/draw_segments.py output_final.gt out.gv
 xdot out.gv
 
-For VarDyn
+
+RUNNING TOEddies for AVISO
 mkdir -p /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/data/TOEDDIES/VARDYN_july && cd /Users/emmagurcan/Documents/France/ENS/Speich/WHIRLS/data/TOEDDIES/VARDYN_july
 
 cat > inst_eddies_nml.txt <<'EOF'&config_nml min_amp = 0.001, max_radius = 50, 50, min_radius = 25./                                      

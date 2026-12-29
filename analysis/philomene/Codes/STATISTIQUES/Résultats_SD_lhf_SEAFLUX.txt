@@ -1,0 +1,9 @@
+All zone:
+
+StD lhf in cyclones (max speed contour): 46.82
+StD lhf in anticyclones (max speed contour): 47.16
+StD lhf outside eddies (max speed contour): 41.95
+
+StD lhf in cyclones (outermost contour): 46.45
+StD lhf in anticyclones (outermost contour): 45.05
+StD lhf outside eddies (outermost contour): 42.02
