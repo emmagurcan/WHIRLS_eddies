@@ -1,4 +1,4 @@
-"""FTLE and variational LCS for the WHIRLS eddies, built on Philomene Schmode's lamta code
+"""FTLE and LCS ridges for the WHIRLS eddies, built on Philomene Schmode's lamta code
 (analysis/philomene/Codes: lamta/Diagnostics.py, CREATE_FILE/create_ftle_file.py,
 PLOT/LCS_variational_theory.py). The lamta copy in analysis/FTLE/lamta carries the fixes
 marked "WHIRLS FIX"; lcs_variational.py is a corrected rewrite of her LCS script.
@@ -13,12 +13,23 @@ T = 10 d (Philomene's choice) and 30 d (the LAVD window), all from one 30-day ru
     python ftle_whirls.py                 # both t0, compute (cached in data/FTLE) + figures
     python ftle_whirls.py --t0 2026-07-10 # one date
     python ftle_whirls.py --recompute
+    python ftle_whirls.py --ridge-frac 0.5        # other threshold (default 0.6)
+    python ftle_whirls.py --ridges variational    # variational LCS instead of the threshold
+
+LCS ridges (--ridges)
+    threshold (default)  FTLE > RIDGE_FRAC * max(FTLE), as in Philomene's create_ftle_file.py
+                         (she uses 0.5; 0.6 here, as 0.5 marks almost half the box at T = 30 d); the
+                         max is over the whole box, separately for each t0, direction and T. Gives
+                         areas of high FTLE, not lines.
+    variational          Haller 2011 / Farazmand & Haller 2012 curves (lcs_variational.py).
 
 Outputs
     data/FTLE/ftle_<t0>_<fwd|bwd>_T<d>d.nc     FTLE (fixed), FTLE (lamta original), lambda1/2,
                                                xi1/xi2, final positions
-    data/FTLE/lcs_<t0>_<fwd|bwd>_T<d>d.pkl     variational LCS curves
-    figures/FTLE/ftle_<t0>/...                 maps (domain and per eddy) + comparison with LAVD
+    data/FTLE/ridges<frac>_<t0>_<fwd|bwd>_T<d>d.nc   FTLE where above the threshold, NaN elsewhere
+    data/FTLE/lcs_<t0>_<fwd|bwd>_T<d>d.pkl     variational LCS curves (--ridges variational)
+    figures/FTLE/ftle_<t0>/...                 maps (domain and per eddy) + comparison with LAVD;
+                                               threshold maps end in _ridges<frac>.png
 """
 from pathlib import Path
 import argparse
@@ -64,12 +75,17 @@ CASES = {   # t0: eddies, with the LAVD daily-boundary cache (haller_dipole / ha
                        eddies={"T14 cyclone": dict(pol="cyclone", xy=(14.45, -39.95))}),
 }
 ZOOM = 2.2                    # half-width (deg lat) of the per-eddy maps
+RIDGE_FRAC = 0.6              # threshold ridges: FTLE > RIDGE_FRAC * max(FTLE) (Philomene: 0.5)
 LCS_KW = dict(step_km=2.0, l_min_km=100.0, lf_km=5.0, seed_radius=2, sep_km=10.0, overlap=0.5)
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--t0", nargs="*", default=list(CASES))
 ap.add_argument("--recompute", action="store_true")
+ap.add_argument("--ridges", choices=("threshold", "variational"), default="threshold")
+ap.add_argument("--ridge-frac", type=float, default=RIDGE_FRAC)
 args, _ = ap.parse_known_args()
+THRESH = args.ridges == "threshold"
+SUFFIX = f"_ridges{args.ridge_frac:g}" if THRESH else ""     # added to the map file names
 DIR_OUT.mkdir(parents=True, exist_ok=True)
 
 
@@ -124,6 +140,15 @@ def compute(t0, mode, d, pset, lons, lats, fm):
         attrs=dict(t0=f"{t0:%Y-%m-%d}", mode=mode, T_days=d, delta0_deg=DELTA0, rk4_steps_per_day=NSTEP,
                    data="CMEMS NRT 1/8 deg daily ugos/vgos", code="analysis/FTLE/ftle_whirls.py"))
     return ds
+
+
+def threshold_ridges(ds, frac):
+    """Philomene's ridges: FTLE where FTLE > frac * max(FTLE) over the box, NaN elsewhere."""
+    cut = frac * float(ds.ftle.max())
+    r = ds.ftle.where(ds.ftle > cut).rename("ftle_ridges")
+    r.attrs = dict(units="1/day", long_name=f"FTLE > {frac:g} max(FTLE)", threshold=cut,
+                   area_fraction=float(r.notnull().sum() / ds.ftle.notnull().sum()))
+    return r
 
 
 def lavd_boundaries(case):
@@ -188,6 +213,13 @@ for t0s in args.t0:
                 print("  saved", files[d])
         for d in T_SAVE:
             ds = xr.open_dataset(files[d]).load()
+            if THRESH:
+                rid = threshold_ridges(ds, args.ridge_frac)
+                rid.to_netcdf(DIR_OUT / f"ridges{args.ridge_frac:g}_{t0:%Y%m%d}_{tag}_T{d}d.nc")
+                print(f"  {tag} T = {d:2d} d: FTLE > {rid.threshold:.3f} 1/day "
+                      f"({args.ridge_frac:g} max) on {100 * rid.area_fraction:.0f} % of the box")
+                results[(t0s, tag, d)] = (ds, rid)
+                continue
             f_lcs = DIR_OUT / f"lcs_{t0:%Y%m%d}_{tag}_T{d}d.pkl"
             if f_lcs.exists() and not args.recompute:
                 with open(f_lcs, "rb") as fh:
@@ -210,6 +242,29 @@ for t0s in args.t0:
 C_LAVD, C_TOE = "#39FF14", "k"
 C_REP, C_ATT = "#FFFFFF", "#00B4FF"   # LCS: white (repelling), sky blue (attracting)
 rows = []
+
+
+def draw_ftle(ax, ds, lcs, ext, col, lw):
+    """FTLE map with the ridges. Threshold: FTLE in grey, in colour above the threshold.
+    Variational: FTLE in colour with the LCS curves."""
+    box = dict(lon=slice(ext[0], ext[1]), lat=slice(ext[2], ext[3]))
+    sub = ds.ftle.sel(**box)
+    kw = dict(vmin=0, vmax=np.nanpercentile(sub, 99.5), shading="auto", rasterized=True)
+    if THRESH:
+        ax.pcolormesh(sub.lon, sub.lat, sub, cmap="Greys", **dict(kw, vmax=2.5 * kw["vmax"]))
+        return ax.pcolormesh(sub.lon, sub.lat, lcs.sel(**box), cmap=cmocean.cm.thermal, **kw)
+    pc = ax.pcolormesh(sub.lon, sub.lat, sub, cmap=cmocean.cm.thermal, **kw)
+    for c in lcs:
+        ax.plot(c["lon"], c["lat"], color=col, lw=lw, zorder=5)
+    return pc
+
+
+def ridge_label(lcs):
+    if THRESH:
+        return f"ridges: FTLE > {args.ridge_frac:g} * max"
+    return f"{len(lcs)} variational LCS"
+
+
 for t0s in args.t0:
     t0 = dt.date.fromisoformat(t0s)
     case = CASES[t0s]
@@ -220,6 +275,8 @@ for t0s in args.t0:
 
     def overlay(ax, lw=1.6):
         for n, xy in lav.items():
+            if THRESH:      # black edge: green is hard to see on the light background
+                ax.plot(*xy, color="k", lw=lw + 1.4, zorder=6)
             ax.plot(*xy, color=C_LAVD, lw=lw, zorder=6)
         for n, xy in toe.items():
             ax.plot(xy[:, 0], xy[:, 1], "--", color=C_TOE, lw=lw * 0.7, zorder=6)
@@ -230,29 +287,27 @@ for t0s in args.t0:
         ax.set_facecolor("0.8")
 
     legend = [mlines.Line2D([], [], color=C_LAVD, lw=1.8, label=f"LAVD boundary at t0 (d_max {case['cd']})"),
-              mlines.Line2D([], [], color=C_TOE, ls="--", lw=1.2, label="TOEddies max-speed contour at t0"),
-              mlines.Line2D([], [], color=C_REP, lw=1.0, label="repelling LCS (forward)"),
-              mlines.Line2D([], [], color=C_ATT, lw=1.0, label="attracting LCS (backward)")]
+              mlines.Line2D([], [], color=C_TOE, ls="--", lw=1.2, label="TOEddies max-speed contour at t0")]
+    if not THRESH:
+        legend += [
+            mlines.Line2D([], [], color=C_REP, lw=1.0, label="repelling LCS (forward)"),
+            mlines.Line2D([], [], color=C_ATT, lw=1.0, label="attracting LCS (backward)")]
 
     # (1) domain: forward / backward FTLE, T = 10 and 30 d, with the LCS
     fig, axs = plt.subplots(2, 2, figsize=(13, 10.5), dpi=130)
     for i, d in enumerate(T_SAVE):
-        for j, (tag, col, lab) in enumerate((("fwd", C_REP, "forward (repelling)"),
-                                             ("bwd", C_ATT, "backward (attracting)"))):
+        for j, (tag, col, lab) in enumerate((("fwd", C_REP, "forward"),
+                                             ("bwd", C_ATT, "backward"))):
             ds, lcs = results[(t0s, tag, d)]
             ax = axs[i, j]
-            vmax = np.nanpercentile(ds.ftle, 99.5)
-            pc = ax.pcolormesh(ds.lon, ds.lat, ds.ftle, cmap=cmocean.cm.thermal, vmin=0, vmax=vmax,
-                               shading="auto", rasterized=True)
-            for c in lcs:
-                ax.plot(c["lon"], c["lat"], color=col, lw=0.6, zorder=5)
+            pc = draw_ftle(ax, ds, lcs, BOX, col, 0.6)
             overlay(ax, 1.2)
             setup(ax, BOX)
             fig.colorbar(pc, ax=ax, shrink=0.8, label="FTLE (1/day)")
-            ax.set_title(f"{lab} FTLE, T = {d} d, t0 = {t0:%d %b %Y}\n{len(lcs)} variational LCS", fontsize=9)
+            ax.set_title(f"{lab} FTLE, T = {d} d, t0 = {t0:%d %b %Y}\n{ridge_label(lcs)}", fontsize=9)
     axs[0, 0].legend(handles=legend, loc="lower left", fontsize=7, framealpha=0.85)
     fig.tight_layout()
-    f = dir_fig / f"ftle_domain_{t0:%Y%m%d}.png"
+    f = dir_fig / f"ftle_domain_{t0:%Y%m%d}{SUFFIX}.png"
     fig.savefig(f, bbox_inches="tight"); plt.close(fig); print("saved", f)
 
     # (2) one figure per eddy: zoom, same 4 panels
@@ -261,26 +316,22 @@ for t0s in args.t0:
         ext = [cx - ZOOM / np.cos(np.deg2rad(cy)), cx + ZOOM / np.cos(np.deg2rad(cy)), cy - ZOOM, cy + ZOOM]
         fig, axs = plt.subplots(2, 2, figsize=(11, 10.5), dpi=130)
         for i, d in enumerate(T_SAVE):
-            for j, (tag, col, lab) in enumerate((("fwd", C_REP, "forward (repelling)"),
-                                                 ("bwd", C_ATT, "backward (attracting)"))):
+            for j, (tag, col, lab) in enumerate((("fwd", C_REP, "forward"),
+                                                 ("bwd", C_ATT, "backward"))):
                 ds, lcs = results[(t0s, tag, d)]
                 ax = axs[i, j]
-                sub = ds.ftle.sel(lon=slice(ext[0], ext[1]), lat=slice(ext[2], ext[3]))
-                pc = ax.pcolormesh(sub.lon, sub.lat, sub, cmap=cmocean.cm.thermal, vmin=0,
-                                   vmax=np.nanpercentile(sub, 99.5), shading="auto", rasterized=True)
-                for c in lcs:
-                    ax.plot(c["lon"], c["lat"], color=col, lw=0.9, zorder=5)
+                pc = draw_ftle(ax, ds, lcs, ext, col, 0.9)
                 overlay(ax, 2.0)
                 setup(ax, ext)
                 fig.colorbar(pc, ax=ax, shrink=0.8, label="FTLE (1/day)")
-                ax.set_title(f"{n}: {lab} FTLE, T = {d} d", fontsize=9)
+                ax.set_title(f"{lab} FTLE, T = {d} d, t0 = {t0:%d %b %Y}\n{ridge_label(lcs)}", fontsize=9)
                 if n in lav:
                     st = ring_stats(ds, lav[n])
                     rows.append(dict(eddy=n, t0=t0s, mode=tag, T_days=d, **{k: round(v, 4) for k, v in st.items()}))
         axs[0, 0].legend(handles=legend, loc="lower left", fontsize=7, framealpha=0.85)
-        fig.suptitle(f"{n}, t0 = {t0:%d %b %Y}", fontsize=11)
+        fig.suptitle(n, fontsize=11)
         fig.tight_layout()
-        f = dir_fig / f"ftle_{n.replace(' ', '_')}_{t0:%Y%m%d}.png"
+        f = dir_fig / f"ftle_{n.replace(' ', '_')}_{t0:%Y%m%d}{SUFFIX}.png"
         fig.savefig(f, bbox_inches="tight"); plt.close(fig); print("saved", f)
 
     # (3) original lamta FTLE vs fixed FTLE (backward, T = 10 d: Philomene's set-up)
